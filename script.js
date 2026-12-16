@@ -20,44 +20,6 @@ function getComputerChoice(min = 1, max = 3) {
   }
 }
 
-function getHumanChoice() {
-  let humanChoice;
-
-  let isValid = false;
-
-  while (!isValid) {
-    humanChoice = parseInt(
-      prompt(
-        "Choose a number between 1 to 3, 1 stands for Rock, 2 for Paper, 3 for Scissors. Note an invalid number won't run!",
-      ),
-    );
-
-    if (isNaN(humanChoice)) {
-      alert("You cancelled the prompt.");
-      return null;
-    }
-
-    if (humanChoice != 1 && humanChoice != 2 && humanChoice != 3) {
-      alert("Are you sure you chose a number between 1 and 3?");
-      continue;
-    } else {
-      // Valid input received
-      alert(`Success! You entered: ${humanChoice}`);
-      isValid = true;
-    }
-  }
-
-  if (humanChoice === 1) {
-    return Rock;
-  } else if (humanChoice === 2) {
-    return Paper;
-  } else if (humanChoice === 3) {
-    return Scissors;
-  } else {
-    return "Hmm Something went wrong.";
-  }
-}
-
 // Initialize humanScore and computerScore variables allowing them to be modified and accessed by all functions.
 let humanScore = 0;
 let computerScore = 0;
