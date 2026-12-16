@@ -104,37 +104,35 @@ function playGame() {
   let gamesPlayed = 0;
   let humanSelection;
 
-  // While loop defines the number of games to be played
-  while (gamesPlayed < 5) {
-    // Keeps count of the number of games played
-    gamesPlayed = gamesPlayed + 1;
+  // Keeps count of the number of games played
+  gamesPlayed = gamesPlayed + 1;
 
-    // Heading
-    console.log(`Time to play Round ${gamesPlayed}`);
+  // Heading
+  console.log(`Time to play Round ${gamesPlayed}`);
 
-    // Gets the getHumanChoice() and getComputerChoice() functions
-    humanSelection = getHumanChoice();
-    if (humanSelection === null) {
-      console.log("Game cancelled by user.");
-      return;
-    }
-    let computerSelection = getComputerChoice();
-
-    // Logs the Computer and User choices to the console in the current round
-    console.log(
-      `In this round (Round ${gamesPlayed}) Computer chose: ${computerSelection}`,
-    );
-    console.log(
-      `In this round (Round ${gamesPlayed}) You chose: ${humanSelection}`,
-    );
-
-    // Calls playRound() function and starts a round
-    const startplayRound = playRound(humanSelection, computerSelection);
-
-    // Logs the value of humanScore and computerScore to the console
-    console.log(`Your current Score: ${humanScore}`);
-    console.log(`Current Computer Score: ${computerScore}`);
+  // Gets the getHumanChoice() and getComputerChoice() functions
+  humanSelection = getHumanChoice();
+  if (humanSelection === null) {
+    console.log("Game cancelled by user.");
+    return;
   }
+  let computerSelection = getComputerChoice();
+
+  // Logs the Computer and User choices to the console in the current round
+  console.log(
+    `In this round (Round ${gamesPlayed}) Computer chose: ${computerSelection}`,
+  );
+  console.log(
+    `In this round (Round ${gamesPlayed}) You chose: ${humanSelection}`,
+  );
+
+  // Calls playRound() function and starts a round
+  const startplayRound = playRound(humanSelection, computerSelection);
+
+  // Logs the value of humanScore and computerScore to the console
+  console.log(`Your current Score: ${humanScore}`);
+  console.log(`Current Computer Score: ${computerScore}`);
+
   // The if block here decides the winner of the game
   if (humanScore > computerScore) {
     console.log(
