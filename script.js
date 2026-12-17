@@ -59,17 +59,20 @@ function playRound(humanChoice, computerChoice) {
     div.innerText =
       "You win! You chose Rock while the computer chose Scissors.";
     body.appendChild(div);
+    roundsPlayed += 1;
   } else if (humanChoice === Paper && computerChoice === Rock) {
     humanScore = humanScore + 1;
     let div = document.createElement("div");
     div.innerText = "You win! You chose Paper while the computer chose Rock.";
     body.appendChild(div);
+    roundsPlayed += 1;
   } else if (humanChoice === Scissors && computerChoice === Paper) {
     humanScore = humanScore + 1;
     let div = document.createElement("div");
     div.innerText =
       "You win! You chose Scissors while the computer chose Paper.";
     body.appendChild(div);
+    roundsPlayed += 1;
   } else {
   }
 
@@ -80,17 +83,20 @@ function playRound(humanChoice, computerChoice) {
     div.innerText =
       "You lost! The computer chose Rock while you chose Scissors.";
     body.appendChild(div);
+    roundsPlayed += 1;
   } else if (computerChoice === Paper && humanChoice === Rock) {
     let div = document.createElement("div");
     computerScore = computerScore + 1;
     div.innerText = "You lost! The computer chose Paper while you chose Rock.";
     body.appendChild(div);
+    roundsPlayed += 1;
   } else if (computerChoice === Scissors && humanChoice === Paper) {
     computerScore = computerScore + 1;
     let div = document.createElement("div");
     div.innerText =
       "You lost! The computer chose Scissors while you chose Paper.";
     body.appendChild(div);
+    roundsPlayed += 1;
   } else {
   }
 
@@ -99,13 +105,16 @@ function playRound(humanChoice, computerChoice) {
     let div = document.createElement("div");
     div.innerText = "It's a tie! You and the computer both chose Rock!";
     body.appendChild(div);
+    roundsPlayed += 1;
   } else if (computerChoice === Paper && humanChoice === Paper) {
     let div = document.createElement("div");
     div.innerText = "It's a tie! You and the computer both chose Paper!";
     body.appendChild(div);
+    roundsPlayed += 1;
   } else if (computerChoice === Scissors && humanChoice === Scissors) {
     let div = document.createElement("div");
     div.innerText = "It's a tie! You and the computer both chose Scissors!";
+    roundsPlayed += 1;
     body.appendChild(div);
   } else {
   }
