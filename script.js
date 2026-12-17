@@ -46,9 +46,10 @@ btn.forEach((btn) => {
   });
 });
 
-// Initialize humanScore and computerScore variables allowing them to be modified and accessed by all functions.
+// Initialize humanScore, computerScore and roundsPlayed variables allowing them to be modified and accessed by all functions.
 let humanScore = 0;
 let computerScore = 0;
+let roundsPlayed = 0;
 
 function playRound(humanChoice, computerChoice) {
   // This if block is run if the users choice beats the computer's
@@ -108,28 +109,26 @@ function playRound(humanChoice, computerChoice) {
     body.appendChild(div);
   } else {
   }
+
+  // This code renders the games current count
+
+  let div = document.createElement("div");
+  // Logs the Computer and User choices to the DOM in the current round
+  div.innerText = `In this round Computer chose: ${computerSelection}`;
+  div.innerText = `In this round You chose: ${humanSelection}`;
+
+  // Logs the value of humanScore and computerScore to the DOM
+  div.innerText = `Your current Score: ${humanScore}`;
+  div.innerText = `Current Computer Score: ${computerScore}`;
 }
 let div = document.createElement("div");
-// Logs the Computer and User choices to the console in the current round
-div.innerText = `In this round Computer chose: ${computerSelection}`;
-div.innerText = `In this round You chose: ${humanSelection}`;
-
-// Calls playRound() function and starts a round
-const startplayRound = playRound(humanSelection, computerSelection);
-
-// Logs the value of humanScore and computerScore to the console
-div.innerText = `Your current Score: ${humanScore}`;
-div.innerText = `Current Computer Score: ${computerScore}`;
-
 // The if block here decides the winner of the game
-if (humanScore > computerScore) {
-  ((div.innerText = `The final scores are: Your Score: ${humanScore} | Computer's Score: ${computerScore}`),
-    (div.innerText = `Congratulations!!! You won!!`));
-} else if (computerScore > humanScore) {
+if (humanScore > computerScore && roundsPlayed === 5) {
+  div.innerText = `The final scores are: Your Score: ${humanScore} | Computer's Score: ${computerScore}`;
+  div.innerText = `Congratulations!!! You won!!`;
+} else if (computerScore > humanScore && roundsPlayed === 5) {
   div.innerText = `The final scores are: Your Score: ${humanScore} | Computer's Score: ${computerScore}`;
   div.innerText = `Unfortunately you've lost!`;
-} else if (humanScore === computerScore) {
+} else if (humanScore === computerScore && roundsPlayed === 5) {
   div.innerText = "It's a tie!!";
-} else if (humanSelection === "Hmm Something went wrong") {
-  div.innerText = "Oh? appears you....cancelled?";
 }
